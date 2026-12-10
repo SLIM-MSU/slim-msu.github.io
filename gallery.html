@@ -4,10 +4,6 @@ title: Group Pictures
 description: From Hikes to Conferences! 
 background: '/img//groupbanner.jpg'
 ---
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 * {
   box-sizing: border-box;
@@ -18,35 +14,37 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.header {
+#myHeader {
   text-align: center;
   padding: 32px;
 }
 
-.row {
-  display: -ms-flexbox; /* IE 10 */
-  display: flex;
-  -ms-flex-wrap: wrap; /* IE 10 */
-  flex-wrap: wrap;
+#photo-grid {
+  --gallery-columns: 2;
+  --photo-height: 150px;
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+  gap: 16px 8px;
+  align-items: start;
   padding: 0 4px;
 }
 
-/* Create two equal columns that sits next to each other */
-.column {
-  -ms-flex: 50%; /* IE 10 */
-  flex: 50%;
-  padding: 0 4px;
+#photo-grid > .column {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.column img {
-  margin-top: 8px;
-  vertical-align: middle;
-  height: 500px;
+#photo-grid img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--photo-height);
+  margin: 8px auto 0;
   object-fit: contain;
 }
 
 /* Style the buttons */
-.btn {
+#myHeader .btn {
   border: none;
   outline: none;
   padding: 10px 16px;
@@ -55,335 +53,399 @@ body {
   font-size: 18px;
 }
 
-.btn:hover {
+#myHeader .btn:hover {
   background-color: #ddd;
 }
 
-.btn.active {
+#myHeader .btn.active {
   background-color: #666;
   color: white;
 }
 
 </style>
-</head>
-<body>
 
 <!-- Header -->
 <div class="header" id="myHeader">
   <h1>Image Grid</h1>
-  <button class="btn" onclick="one()">Solo Snaps</button>
-  <button class="btn active" onclick="two()">Double Vision</button>
-  <button class="btn" onclick="four()">Quad Shots</button>
+  <button type="button" class="btn" data-columns="1" aria-controls="photo-grid" aria-pressed="false">Solo Snaps</button>
+  <button type="button" class="btn active" data-columns="2" aria-controls="photo-grid" aria-pressed="true">Double Vision</button>
+  <button type="button" class="btn" data-columns="4" aria-controls="photo-grid" aria-pressed="false">Quad Shots</button>
 </div>
 
 <!-- Photo Grid -->
-<div class="row">
+<div id="photo-grid" data-columns="2">
   <div class="column">
-    <img src="/img/gallery/nconf3.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/nconf3.jpeg" width="2048" height="1536" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>Group members Snabu Neupane, Angqi Li and Dr. Sai at a Neuroscience Conference in Washington, DC.</strong></p>
   </div>
 
   <div class="column">
-    <img src="/img/gallery/nconf2.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/nconf2.jpeg" width="2048" height="1536" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>Group members Angqi Li and Dr. Sai at a Neuroscience Conference in Washington, DC.</strong></p>
   </div>
 
   <div class="column">
-    <img src="/img/gallery/nconf1.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/nconf1.jpeg" width="2048" height="1536" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>Group member Snabu Neupaneat a Neuroscience Conference in Washington, DC.</strong></p>
   </div>
 
   <div class="column">
-    <img src="/img/gallery/SLIM2.jpg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/SLIM2.jpg" width="2048" height="1536" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>Aaron Luo of SLIM presents research conducted in collaboration with Dr. Farid Ahmed Badar of Henry Ford Health. </strong></p>
   </div>
 
   <div class="column">
-    <img src="/img/gallery/SLIM1.jpg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/SLIM1.jpg" width="1536" height="2048" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>SLIM visting MEG lab while at the MSU-HFH symposium at Henry Ford Hospital, Detroit. </strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/slim-hike-1.jpg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/slim-hike-1.jpg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2026 — Photo From SLIM group retreat with UM Groups of Professors Qinq Qu and Liyue Shen. </strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/slim-hike-2.jpg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/slim-hike-2.jpg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2026 — Photo From SLIM group retreat with UM Groups of Professors Qinq Qu and Liyue Shen. </strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/slim-hike-3.jpg
-    " style="width:100%" loading="lazy">
+    <img src="/img/gallery/slim-hike-3.jpg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2026 — Photo From SLIM group retreat with UM Groups of Professors Qinq Qu and Liyue Shen. </strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/slim-hike-4.jpg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/slim-hike-4.jpg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2026 — Photo From SLIM group retreat with UM Groups of Professors Qinq Qu and Liyue Shen. </strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/Slim_group.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/Slim_group.jpeg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2026 — Group Photo of SLIM Members</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/Sai_Angqi.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/Sai_Angqi.jpeg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>August 2026 — Dr. Sai and Angqi meet research collaborators Drs. Barry Cohen and Matthew Sacchet at Harvard University.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/Sai_talk.JPEG" style="width:100%" loading="lazy">
+    <img src="/img/gallery/Sai_talk.JPEG" width="1600" height="1200" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>August 2026 — Dr. Sai presented a talk at NTU in Singapore.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/Sai_Prof_Bihan.JPEG" style="width:100%" loading="lazy">
+    <img src="/img/gallery/Sai_Prof_Bihan.JPEG" width="1200" height="1600" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>August 2026 — Dr. Sai met with Professor Bihan at NTU.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/CVPR_dinner.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/CVPR_dinner.jpeg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>June 2026 — SLIM members and other faculty at joint dinner during CVPR.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/sai_cvpr_conf.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/sai_cvpr_conf.jpeg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>June 2026 — SLIM at the CVPR Conference with Dr. Liyue Shen and her student, Taewon.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/cvpr_conf.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/cvpr_conf.jpeg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>June 2026 — SLIM members and Taewon (UM) at the CVPR Workshops poster session.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/SLIM_retreat1.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/gallery/SLIM_retreat1.jpeg" width="4032" height="3024" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>May 2026 — SLIM members enjoying a group retreat at Sleepy Hollow Park.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/SLIM_retreat_yoga.JPG" style="width:100%" loading="lazy">
+    <img src="/img/gallery/SLIM_retreat_yoga.JPG" width="5712" height="4284" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>May 2026 — SLIM members doing group yoga on their retreat.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/group_photo_Siddhant_graduation.JPG" style="width:100%" loading="lazy">
+    <img src="/img/gallery/group_photo_Siddhant_graduation.JPG" width="3024" height="4032" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>May 2026 — Siddhant's graduation with SLIM members.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/gallery/EE2F3E03-1356-4923-9ED9-A5A8BBE4000B.JPG" style="width:100%" loading="lazy">
+    <img src="/img/gallery/EE2F3E03-1356-4923-9ED9-A5A8BBE4000B.JPG" width="3024" height="4032" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>May 2026 — Siddhant with Dr. Sai.</strong></p>
   </div>
   <div class="column">
-    <img src="/img/bowling_dinner_2026/image0.jpeg" style="width:100%" loading="lazy">
+    <img src="/img/bowling_dinner_2026/image0.jpeg" width="2016" height="1512" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2026 — SLIM group dinner.</strong></p>
-    <img src="/img/bowling_dinner_2026/image1.jpeg" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="/img/bowling_dinner_2026/image1.jpeg" width="2142" height="2856" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2026 — SLIM Memmbers enjoy a fun bowling game together at the Pins & Pints Bowling Alley.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczObClGKHcw4Rf9-f2YUXS7eO7CYr6m5gIrK2COO_jJb8qnCgkjkLlK4SLVJhwe5_nlzUMKe_GAgY0jWwMPqiTuupSLmckqTZUBYxuk9wDumfbpwst8w6XCCgF4KXGEMwwj1uJe-sNzOIQ7IqppKP9WA=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczObClGKHcw4Rf9-f2YUXS7eO7CYr6m5gIrK2COO_jJb8qnCgkjkLlK4SLVJhwe5_nlzUMKe_GAgY0jWwMPqiTuupSLmckqTZUBYxuk9wDumfbpwst8w6XCCgF4KXGEMwwj1uJe-sNzOIQ7IqppKP9WA=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2025 — The SLIM group wraps up the Fall semester with a celebratory group lunch.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNHlhl4p2OVeCnX3MdbWv4zKv8WviRbltxvMeq-2YtxwGVGqlJUrfg3bdhr_EjRBmWusFgl-TSbryiWD4OfrlpFxtL5-eIXgDCv0pZSv5Sb9d_W1vC9HuITSy2nH95rKPnRN22NMqmgghtzxZ8-VzK7=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNHlhl4p2OVeCnX3MdbWv4zKv8WviRbltxvMeq-2YtxwGVGqlJUrfg3bdhr_EjRBmWusFgl-TSbryiWD4OfrlpFxtL5-eIXgDCv0pZSv5Sb9d_W1vC9HuITSy2nH95rKPnRN22NMqmgghtzxZ8-VzK7=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2025 — Avrajit and Dr. Sai presenting their paper, "Variational Learning Finds Flatter Solutions at the Edge of Stability", also at NeurIPS 2025!</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczM1sRyfDTGVSNOJXNy7ewwnJoSVuofFAz7sw1VsGyljnhxW7cE8HA8SQQhCYbPSFvH7XTp4cHxFV39_rkaewD4UPnbF9FriFp5QnzvVZYfJ62L5jF4k2sHX4LeEP6Sxz6NUErlA3mx0RVIxvSZIW1Lk=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczM1sRyfDTGVSNOJXNy7ewwnJoSVuofFAz7sw1VsGyljnhxW7cE8HA8SQQhCYbPSFvH7XTp4cHxFV39_rkaewD4UPnbF9FriFp5QnzvVZYfJ62L5jF4k2sHX4LeEP6Sxz6NUErlA3mx0RVIxvSZIW1Lk=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2025 — Ismail and Dr. Sai presenting their paper on UGoDIT at NeurIPS 2025.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczM-y-vMdcoeYCgNNW8fLOrRtlwp0Ab0tGOaOUIcTx63LNnGbishI4-NlM3MESi2SgYKdr3MZx-CZcL5SAUkfkH3Xk6-9MrSaLZ41nMONpafT9zHFXW09GB9Gx8eHfkgSB9fY_Sa5FB1_j0-ZbfPdcN2=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczM-y-vMdcoeYCgNNW8fLOrRtlwp0Ab0tGOaOUIcTx63LNnGbishI4-NlM3MESi2SgYKdr3MZx-CZcL5SAUkfkH3Xk6-9MrSaLZ41nMONpafT9zHFXW09GB9Gx8eHfkgSB9fY_Sa5FB1_j0-ZbfPdcN2=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>November 2025 — Angqi giving a presentation on his research.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPTS9lJst2J_i11fZ6FH1I-F9FsIjzO84IfDwaEm_C4cxWYrxtCMjumzYp-yxP2U2Uy84l4UCS8h9xRCgJh6eYOorsQ9TSRuN8xHLxOdZmH3q07ZpXZWWYiOXFC2Ioba1t1bMKtMT5Zglq-6galrO3Z=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPTS9lJst2J_i11fZ6FH1I-F9FsIjzO84IfDwaEm_C4cxWYrxtCMjumzYp-yxP2U2Uy84l4UCS8h9xRCgJh6eYOorsQ9TSRuN8xHLxOdZmH3q07ZpXZWWYiOXFC2Ioba1t1bMKtMT5Zglq-6galrO3Z=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>November 2025 — Angqi and Dr. Sai with two other papers, also at the Neuroscience 2025 Conference.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMH3iXHv6eOaydF5x0ib1WvO6NdbWgBczXNIP2OihkDfZak1Y_FObTmCXHs-YWeH6J9_U0bNLRpdT6W0vJ1U-O14--NLwBhl5UMBsFdoBW5B6yAKL4BABrs8lZAXyAthwcoh5ERgCQBYfnAc2UNq5SA=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMH3iXHv6eOaydF5x0ib1WvO6NdbWgBczXNIP2OihkDfZak1Y_FObTmCXHs-YWeH6J9_U0bNLRpdT6W0vJ1U-O14--NLwBhl5UMBsFdoBW5B6yAKL4BABrs8lZAXyAthwcoh5ERgCQBYfnAc2UNq5SA=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>November 2025 — Angqi and Dr. Sai next to their paper titled "Meditation-journey: Dataset and Benchmarks for Longitudinal Study of Different Meditation Techniques" at the Neuroscience 2025 Conference in San Diego.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczONSTrAb5u9dbxd5Egyna5WBc87CfFSQLsQpizy7oYsFLtm4Y-BuyUAyR1gfLxf3HeIPxhNmcw5bhWEMzzmO1YLGv05fi4Kg8Hf3uI6V1LHAwcPq9M77TACz-5VuWWpUcuW2WkBLs9GGEiOEH7Rpw2y=w1826-h1370-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczONSTrAb5u9dbxd5Egyna5WBc87CfFSQLsQpizy7oYsFLtm4Y-BuyUAyR1gfLxf3HeIPxhNmcw5bhWEMzzmO1YLGv05fi4Kg8Hf3uI6V1LHAwcPq9M77TACz-5VuWWpUcuW2WkBLs9GGEiOEH7Rpw2y=w1826-h1370-s-no-gm?authuser=0" width="1826" height="1370" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2025 — The SLIM group enjoys a refreshing yoga session together at Every(body)wellness, joined by Dr. Adam Alessio and Dr. Guanao Yan.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNG8AWUeZxArPXlIW9W5kCl7yhfaz7uKuI_eGTcH4onXUzY8XhaDS7VOIuoz82fReGzfpANa8uUskTpJl1e2z4w_PLWBQSWhH1F01qHBB2EWib3NKoseZAZRcI_rPvvvr7dyajgQhxrhuplWQuvIkDR=w968-h726-s-no-gm" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNG8AWUeZxArPXlIW9W5kCl7yhfaz7uKuI_eGTcH4onXUzY8XhaDS7VOIuoz82fReGzfpANa8uUskTpJl1e2z4w_PLWBQSWhH1F01qHBB2EWib3NKoseZAZRcI_rPvvvr7dyajgQhxrhuplWQuvIkDR=w968-h726-s-no-gm" width="968" height="726" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2025 — A cool and breezy day at the SLIM retreat at Sleepy Hollow State Park.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNs-x3cryd2d_82vc09Gi-efBzvuZ1vPpi8VM4pw3PqbclImgkyBVEBw1ajLId5Hns51XNsCgd5x5I7YPvuP37LooSpWjoub7jsyDVZJKHSH7_yMd-_GQJ_SiyMqt6rvVcuzi8jvdiI3lnqmekIb8N6=w968-h726-s-no-gm" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNs-x3cryd2d_82vc09Gi-efBzvuZ1vPpi8VM4pw3PqbclImgkyBVEBw1ajLId5Hns51XNsCgd5x5I7YPvuP37LooSpWjoub7jsyDVZJKHSH7_yMd-_GQJ_SiyMqt6rvVcuzi8jvdiI3lnqmekIb8N6=w968-h726-s-no-gm" width="968" height="726" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2025 — SLIM members digging in to the delicious potluck style picnic at the Sleepy Hollow SLIM Retreat.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNfNbibaUcuKXulT-qF7-BUlvwN-LWm3_T5XTReTaroR7p3mW1UW4rnmZltOKnv4vbuuPq8DQGbSSRvkVjxawEVx5Zkd6DhJALYCCQbWPrW4B4MU9PI6_Ex88-jcTAyXBMlJ16vtZ8AQfD7W3CayHa6=w683-h911-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNfNbibaUcuKXulT-qF7-BUlvwN-LWm3_T5XTReTaroR7p3mW1UW4rnmZltOKnv4vbuuPq8DQGbSSRvkVjxawEVx5Zkd6DhJALYCCQbWPrW4B4MU9PI6_Ex88-jcTAyXBMlJ16vtZ8AQfD7W3CayHa6=w683-h911-s-no-gm?authuser=0" width="683" height="911" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>July 2025 — From left to right: Siddhant, Avrajit, Dr. Sai, and Angqi have a farewell lunch as Avrajit graduates from CMSE at MSU. He will be attending the Simons Institute for the Theory of Computing at UC Berkeley EECS as a postdoc!</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNXAL69zDA5jQggVoHTijneqmgb2e2fDTJn-IWryZb3T3si-Aolypl_f80xlGgsmv3sNwNlooMWql3YZZXZ7O0kJLQ0sxQULd7VSy6cFO-VpYuuqV-J-I3FcZv3EHxMJPavBtfq4XXhn0FVsyicRR7o=w1279-h959-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNXAL69zDA5jQggVoHTijneqmgb2e2fDTJn-IWryZb3T3si-Aolypl_f80xlGgsmv3sNwNlooMWql3YZZXZ7O0kJLQ0sxQULd7VSy6cFO-VpYuuqV-J-I3FcZv3EHxMJPavBtfq4XXhn0FVsyicRR7o=w1279-h959-s-no-gm?authuser=0" width="1279" height="959" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>June 2025 — SLIM members host a potluck for the summer.</strong></p>
   </div>
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNdTQAUuENIKRhjMwIYCdYwwr6X39UngmTDQQbCYibLOhbFO264xw49WylvE2Vmy6B-FnDES5r7KTybxsiN4KNFeJyRRUYiusdAkrLbPxEOihpPeESBhjwHEUjk9SGooyVVwZuGGsTsK0ukmbGpkyTB=w677-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNdTQAUuENIKRhjMwIYCdYwwr6X39UngmTDQQbCYibLOhbFO264xw49WylvE2Vmy6B-FnDES5r7KTybxsiN4KNFeJyRRUYiusdAkrLbPxEOihpPeESBhjwHEUjk9SGooyVVwZuGGsTsK0ukmbGpkyTB=w677-h903-s-no-gm?authuser=0" width="677" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>May 2025 — Dr. Sai attends Shijun's PhD Hooding Ceremony at the Breslin Center!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczOq1y7i0IJRfjn-I_sT48rtS2J7C6-qVZuOR30e3OXcs4DOzEOf7Te-8dv7EJCw7uzf7Hh0aQAfz5CoF6r24ahe8_HnqaHZxJ_WA-jsXsBlU_ui1xv8Bk-bQcv9ESpbskAGIzY5HSqo3F-X83qC7F-E=w677-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczOq1y7i0IJRfjn-I_sT48rtS2J7C6-qVZuOR30e3OXcs4DOzEOf7Te-8dv7EJCw7uzf7Hh0aQAfz5CoF6r24ahe8_HnqaHZxJ_WA-jsXsBlU_ui1xv8Bk-bQcv9ESpbskAGIzY5HSqo3F-X83qC7F-E=w677-h903-s-no-gm?authuser=0" width="677" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>May 2025 — SLIM members join for lunch at Brody to bid farewell, marking the end of the spring 2025 semester.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPf77iX8-Lx8gYzKqYVxO1OIU63FNtMk4-omC3D59M4eKHz4g2fTfs7c3Pk7pvRw-vGrzYyXZPM0gYuQ_KIbBEuUcBYGg6l5szo6ZJq9I7HZeUKzvQBXLsvcIf6uUM4HFYtMVPuOvugQG4RfEXnY420=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPf77iX8-Lx8gYzKqYVxO1OIU63FNtMk4-omC3D59M4eKHz4g2fTfs7c3Pk7pvRw-vGrzYyXZPM0gYuQ_KIbBEuUcBYGg6l5szo6ZJq9I7HZeUKzvQBXLsvcIf6uUM4HFYtMVPuOvugQG4RfEXnY420=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>April 2025 — Congratulations to Avrajit and Siddhant being awarded The Fitch H. Beach Award and Award for Outstanding Graduate Achievement respectively!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczP1R2bmSQ3Aw-Fwl9oYLSFAmuex481BViGaLpFxRjTsyH5hMqlu-i3QEvE2RbMycVPWGfLtBf3Uf_ggeJvuVNpBBFfVDLXQyp27sZv-27RxQwNR_wNbZrm2OaYIPBUQbX6ZqkE4Ozd-i6jDjxiYdWqQ=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczP1R2bmSQ3Aw-Fwl9oYLSFAmuex481BViGaLpFxRjTsyH5hMqlu-i3QEvE2RbMycVPWGfLtBf3Uf_ggeJvuVNpBBFfVDLXQyp27sZv-27RxQwNR_wNbZrm2OaYIPBUQbX6ZqkE4Ozd-i6jDjxiYdWqQ=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>February 2025 — Shijun bids farewell at Persis Indian Grill after a successful PhD defense!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPDrdYvYg_Jrb5rg5SkoWbpseeorUSrSwU2loi6-nczyUZeXJ4YPrm9R0NM5rT3kcH9PhV_Vajgj-78t2RFCisF5NGqHWNKRuLy8ESG5GtFcZeyIdHf-QWTOkzhxtSaH8jF91zd4Hk1Uz5C6n9rFDBg=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPDrdYvYg_Jrb5rg5SkoWbpseeorUSrSwU2loi6-nczyUZeXJ4YPrm9R0NM5rT3kcH9PhV_Vajgj-78t2RFCisF5NGqHWNKRuLy8ESG5GtFcZeyIdHf-QWTOkzhxtSaH8jF91zd4Hk1Uz5C6n9rFDBg=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2024 — The SLIM group gains a new lab, especially for EEG data collection resuming next year.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczME6OhQKylOvdicQ_RmoGyaW3aIH6zHgDWPo6P77FyXdrc0hy4BspC0STMJrobhoKawbK7s5UW50Y_P_MKIVEyiDqpf13TWmG2OhlerRNl9DT-p5u4Tl6zTJQxMhCRvfxNJ80905pHabGOoZDbconiA=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczME6OhQKylOvdicQ_RmoGyaW3aIH6zHgDWPo6P77FyXdrc0hy4BspC0STMJrobhoKawbK7s5UW50Y_P_MKIVEyiDqpf13TWmG2OhlerRNl9DT-p5u4Tl6zTJQxMhCRvfxNJ80905pHabGOoZDbconiA=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2024 — Ismail Alkhouri presents his research on <a href="https://neurips.cc/virtual/2024/poster/95683" target="_blank" style="color: blue; text-decoration: underline;">Image Reconstruction Via Autoencoding Sequential Deep Image Prior</a> at NeurIPS 2024.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMlnoVTcRcrQlAEgpfOPJvXOhmUdzxP1-blBoKs6SVWZBHSWHWk1bqRR6GJ23KRHpSUvmBqQZmGFLsRl5G3fVM8OV8OwhgyUmHCjbp9LntWRdFN7GiKqPUyBcPOCdF__nAwmHHS_ywED2bRRNGJ5CmP=w683-h911-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMlnoVTcRcrQlAEgpfOPJvXOhmUdzxP1-blBoKs6SVWZBHSWHWk1bqRR6GJ23KRHpSUvmBqQZmGFLsRl5G3fVM8OV8OwhgyUmHCjbp9LntWRdFN7GiKqPUyBcPOCdF__nAwmHHS_ywED2bRRNGJ5CmP=w683-h911-s-no-gm?authuser=0" width="683" height="911" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2025 — From left to right: Dr. Sai and Avrajit present their research at The Conference on Parismony and Learning (CPAL) at Stanford University, CA.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczN5qvbPWENAz72b1DzABv9UQwLXKXG47d1Geys-OSNI61LNL6bYbwCnbCf0I5kQTdYakHoIQse2ZbYOwOvouhQNGRKkTpqS360p_dXxtOMo1itgledMVQXSSbvsI8UmYaxNvh9TuOX0pRTvLvRI3ltj=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczN5qvbPWENAz72b1DzABv9UQwLXKXG47d1Geys-OSNI61LNL6bYbwCnbCf0I5kQTdYakHoIQse2ZbYOwOvouhQNGRKkTpqS360p_dXxtOMo1itgledMVQXSSbvsI8UmYaxNvh9TuOX0pRTvLvRI3ltj=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2025 — Shijun presents his PhD defense.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMQhSa6OWTHAN_YFMDXUTTIbR8sisM3ArgI87rzeEe7GjOoSLEkn9F1aa7yJFZLa2mmQuequOIdcFxTfcrc9D5Yqik_2PsD7n6uVyQsQCdH6oCln3YBgSwOlEL4QkyfVpXBVSgCHyNcP-7Nhq--2TCB=w677-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMQhSa6OWTHAN_YFMDXUTTIbR8sisM3ArgI87rzeEe7GjOoSLEkn9F1aa7yJFZLa2mmQuequOIdcFxTfcrc9D5Yqik_2PsD7n6uVyQsQCdH6oCln3YBgSwOlEL4QkyfVpXBVSgCHyNcP-7Nhq--2TCB=w677-h903-s-no-gm?authuser=0" width="677" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2025 — Shijun poses with members of the dissertation committee afer presenting his PhD defense!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNQzawnuVjyIRnV_lcQ9bQ_n7K83ZZ54OjnStGRLoXIXiAzwKNIbbzbye3RCZAVb2QjDPbSbaX9z5Tt7dmRu8BY6F19DrEZVsV7Cj4IjrdhOyOQToYEg0BiaRNMCmT1oa2WzFtvuCLLjIn8B0jZuTww=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNQzawnuVjyIRnV_lcQ9bQ_n7K83ZZ54OjnStGRLoXIXiAzwKNIbbzbye3RCZAVb2QjDPbSbaX9z5Tt7dmRu8BY6F19DrEZVsV7Cj4IjrdhOyOQToYEg0BiaRNMCmT1oa2WzFtvuCLLjIn8B0jZuTww=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2024 — NeurIPS attendees chow down after presenting.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNn1OZwU9M-OHeKsxlA3lIBrT9B79d2kCelBXol1yOpdCBFF2pQc_r4g4LYQrb-b7gVzlqckQAZbs22my97qQSvbQaAhhSUDUuYOR5hdEJtMeB6sd4MpXptd6Xb82qV6cyppoZmVoCXje55STrtMkq8=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNn1OZwU9M-OHeKsxlA3lIBrT9B79d2kCelBXol1yOpdCBFF2pQc_r4g4LYQrb-b7gVzlqckQAZbs22my97qQSvbQaAhhSUDUuYOR5hdEJtMeB6sd4MpXptd6Xb82qV6cyppoZmVoCXje55STrtMkq8=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2024 — Dr. Sai joins Tyler Wheeler in celebrating his successful Ph.D. thesis defense to become a postdoc. Congrats Dr. Wheeler!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczM0nCq2IYoGyHgU-MCl7HnT-yxpoK6vnTB_QxXBaQZZT7-fAsxSod-2j8KtD8ZQNRiK5tRhNeYSqdiYJTVVPNhtl2nH_sg9Rm-rH4otzN-vSx87pdfZbRCY-1-48Oy-i6P0gD6TIjYlltvic-GilWnY=w1204-h903-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczM0nCq2IYoGyHgU-MCl7HnT-yxpoK6vnTB_QxXBaQZZT7-fAsxSod-2j8KtD8ZQNRiK5tRhNeYSqdiYJTVVPNhtl2nH_sg9Rm-rH4otzN-vSx87pdfZbRCY-1-48Oy-i6P0gD6TIjYlltvic-GilWnY=w1204-h903-s-no-gm?authuser=0" width="1204" height="903" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2024 — SLIM starts strong for the 2024 fall semester.</strong></p>
   </div>
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNFGZ9ZUMCnQkfJZzm4HwFpdDgtzGFZaXRk0Ccg7DuOZn81aanXwIRXVGwsB1LE7P2Qg3dcx1-qSqoJgzrUGdkRm3xQMf_gWHeyWfY67ne4UJPkr6SJPfGkonauKVE40aJo9FfCLHp7Tv8a6L1eKJeW=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNFGZ9ZUMCnQkfJZzm4HwFpdDgtzGFZaXRk0Ccg7DuOZn81aanXwIRXVGwsB1LE7P2Qg3dcx1-qSqoJgzrUGdkRm3xQMf_gWHeyWfY67ne4UJPkr6SJPfGkonauKVE40aJo9FfCLHp7Tv8a6L1eKJeW=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2024 - Madeline and Annie give a presentation of the <a href="https://arxiv.org/abs/2211.10655" target="_blank" style="color: blue; text-decoration: underline;">Solving 3D Inverse Problems using Pre-trained 2D Diffusion Models</a> paper.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczOEHvJkEc8F7eSIsLtQzPAEwLalJ_moPAgbLY9YYfCIzsXsdCfyGOMgHYcJVvHGJKCd7KRMuTz6OD-dvKG09u9hm9faF3eVUzRHy4uEFBltsHsVP_W1ja9i9h1IQK4Q3LT77hSYvNDQAUBTl904fPVr=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczOEHvJkEc8F7eSIsLtQzPAEwLalJ_moPAgbLY9YYfCIzsXsdCfyGOMgHYcJVvHGJKCd7KRMuTz6OD-dvKG09u9hm9faF3eVUzRHy4uEFBltsHsVP_W1ja9i9h1IQK4Q3LT77hSYvNDQAUBTl904fPVr=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2024 - Deva conducts an interactive session on "clear communication" after a group lunch.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNNTWBrhLJVPh55d7zyqhrJhOpajSAEpG2JOvAUBb-ooLZMkSrDdG-z4XHesVTncyjVfvAkybriguFedtQAvECVjuF9UGlgwNRuLOb-ePwifShX2pk_H_qY2aL0U48lPoRxeQJp9q83yEfoyUeHVrUW=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNNTWBrhLJVPh55d7zyqhrJhOpajSAEpG2JOvAUBb-ooLZMkSrDdG-z4XHesVTncyjVfvAkybriguFedtQAvECVjuF9UGlgwNRuLOb-ePwifShX2pk_H_qY2aL0U48lPoRxeQJp9q83yEfoyUeHVrUW=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>March 2024 — Members and acquaintances meet to bowl at Spare Time Entertainment Center!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczO1v9-IoXr_MZyPeo_dgV_eEGZBNJ9TritNj4WK9WjgORlaN8uXN1fo4p6xW_QCVnkqmOySUaE6ns3x2wZiMNqrcEiZNjqQXhTTq-wdA8kFVMcxB7gFgKJiWF9vC4U0847DO3H0U_vq-X484CIKZFay=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczO1v9-IoXr_MZyPeo_dgV_eEGZBNJ9TritNj4WK9WjgORlaN8uXN1fo4p6xW_QCVnkqmOySUaE6ns3x2wZiMNqrcEiZNjqQXhTTq-wdA8kFVMcxB7gFgKJiWF9vC4U0847DO3H0U_vq-X484CIKZFay=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>February 2024 — Shijun presents his research on Deep Image Prior at the Biomedical Engineering poster session at MSU.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczOoKVCUuvDG94cO-DzBRSQDVYBJvuQIsKGwf8uhBzOmfgRatDJNjkTCd3VpF5b4GpAF_L9tRoiBWrQn6YpBdryD4cfjiIgC-bbw-HfPdB4uBDOpnPVgUay7yv7LbreH_4FYqqbdljFKMjN5VGeYgTY9=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczOoKVCUuvDG94cO-DzBRSQDVYBJvuQIsKGwf8uhBzOmfgRatDJNjkTCd3VpF5b4GpAF_L9tRoiBWrQn6YpBdryD4cfjiIgC-bbw-HfPdB4uBDOpnPVgUay7yv7LbreH_4FYqqbdljFKMjN5VGeYgTY9=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2024 — SLIM attends its first group session talk for the 2024 spring semester.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNxoyYR1VA2yFG18aGt9G1hprkRSArJ1ur_mtnUoZR3Bcw1w28aOZtsWZwf_2yK04PLtSmU2ost4SGhGQ1-KAby3z4EheybhNhBxLnrAhye5fwd-m_IkiaVu7K2EQVv4o9TamoNhT9fxo5PNvPtQxCT=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNxoyYR1VA2yFG18aGt9G1hprkRSArJ1ur_mtnUoZR3Bcw1w28aOZtsWZwf_2yK04PLtSmU2ost4SGhGQ1-KAby3z4EheybhNhBxLnrAhye5fwd-m_IkiaVu7K2EQVv4o9TamoNhT9fxo5PNvPtQxCT=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2023 — Members gather to celebrate Siddhant's birthday at Veg Head in downtown East Lansing!</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMKOiq-QEmzch6r-B-VVxSB0v9TeKbwK29FbJcnic68e-waZ1Y9p9QKhmpdKi0Z6UFVL_zK3fYE88MeB8qY2ROiEJMSQSC95tsp_LxMjK-L7P_RqjE3g5vrVB3nfC-aZ4KXYrY0G7U7aqOKhNSmo4ue=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMKOiq-QEmzch6r-B-VVxSB0v9TeKbwK29FbJcnic68e-waZ1Y9p9QKhmpdKi0Z6UFVL_zK3fYE88MeB8qY2ROiEJMSQSC95tsp_LxMjK-L7P_RqjE3g5vrVB3nfC-aZ4KXYrY0G7U7aqOKhNSmo4ue=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — SLIM meets at the Sleepy Hollow State Park at Laingsburg, MI.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczOR56UP5b5z7UX0FCgf_hzlX72yHVn_5VB_JE_BCUxeYGpiDgdjuujRDKBtdpKxIhYlV5aO1iAG1Gx23MRT95bF7Hrl2NLvtY_OaIJ0kGRexX1fOcJMZ2msbJPp33W-huFyEGcKODd8OavISzStZKZC=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczOR56UP5b5z7UX0FCgf_hzlX72yHVn_5VB_JE_BCUxeYGpiDgdjuujRDKBtdpKxIhYlV5aO1iAG1Gx23MRT95bF7Hrl2NLvtY_OaIJ0kGRexX1fOcJMZ2msbJPp33W-huFyEGcKODd8OavISzStZKZC=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>February 2024 — SLIM displays their efforts after a group bonding event.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBQRdSQm_kuvEoy0o-G0r1SjZIaP2VG2lwRXFV3gWbNL-A-pq6WOKLg0xhLTccZiWdmX6bB-o6yFjevojISEx27cvT_h8ZHv8oVRcC8tmjdnPFSQXB_lf2E9l00r2mIPxskob6rEnFkMIU0t3rwIJy=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBQRdSQm_kuvEoy0o-G0r1SjZIaP2VG2lwRXFV3gWbNL-A-pq6WOKLg0xhLTccZiWdmX6bB-o6yFjevojISEx27cvT_h8ZHv8oVRcC8tmjdnPFSQXB_lf2E9l00r2mIPxskob6rEnFkMIU0t3rwIJy=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>November 2023 — Angqi Li showcases his poster on mantra-based meditation using EEG analysis at the Neuroscience 2023 Conference in Washington D.C.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczN38XBtHSqOYvOgeFUmJPPyRnpjlL5hyzpUObN5yazdMpRcZIPabikZbEaOxfAoO0gvJgKCvArHcXpwIYw5nUYhkB4l3PC4_JHxSrztoPNSpaGvrFXwIPzV2tt1Y9DHyWlEJDNbSo7o7wauqxzYDLoQ=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczN38XBtHSqOYvOgeFUmJPPyRnpjlL5hyzpUObN5yazdMpRcZIPabikZbEaOxfAoO0gvJgKCvArHcXpwIYw5nUYhkB4l3PC4_JHxSrztoPNSpaGvrFXwIPzV2tt1Y9DHyWlEJDNbSo7o7wauqxzYDLoQ=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2024 — From left to right, Ismail, Ken, and Dr. Sai attend the Conference on Parismony and Learning.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczM38VLUnIQq1UMSZj5pzP-VjY8oIcg5GYZKtVcG4FcWTo4Pm8clTWGEJQednvNteaIYMH5CHbsz5CIpqdiDKYABe_K-wJhXhiCgkxQpaLkmdyRonRxmQwhv7QJF0M_b7IWWHzdfV1KCk9hhxiQdPT2k=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczM38VLUnIQq1UMSZj5pzP-VjY8oIcg5GYZKtVcG4FcWTo4Pm8clTWGEJQednvNteaIYMH5CHbsz5CIpqdiDKYABe_K-wJhXhiCgkxQpaLkmdyRonRxmQwhv7QJF0M_b7IWWHzdfV1KCk9hhxiQdPT2k=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — Members find a rest area at a meadow near the hiking trail.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMV_ku17NqM0mfS67Z-pBZGBVv4nELghmofJ5ivcU2G3OAZ3D-u7t9Q3kflTwdvezupwMOz-GDnVpix1BBNnq-bpLOsHO9yAM_MOUztL3NPusWzn9LueKW1chBI58A_lIFNHwEFsg9W3J5sKeN7AoRc=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMV_ku17NqM0mfS67Z-pBZGBVv4nELghmofJ5ivcU2G3OAZ3D-u7t9Q3kflTwdvezupwMOz-GDnVpix1BBNnq-bpLOsHO9yAM_MOUztL3NPusWzn9LueKW1chBI58A_lIFNHwEFsg9W3J5sKeN7AoRc=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — The group poses at a picnic table halfway through the trail.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPMd38qZ2xTUtzldZQ-m01Q5FycnXsAE_sXrl0mAvt1JDrRR3457AM7jdxzBw1PcQwre7uYWgioSh71vOLk1gQlKSGmPnuv_tQ2eFlxnrO-HdEbXxYP7BiTjmlmJ65EZzPzN3PLHLSYQznWg28Y2990=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPMd38qZ2xTUtzldZQ-m01Q5FycnXsAE_sXrl0mAvt1JDrRR3457AM7jdxzBw1PcQwre7uYWgioSh71vOLk1gQlKSGmPnuv_tQ2eFlxnrO-HdEbXxYP7BiTjmlmJ65EZzPzN3PLHLSYQznWg28Y2990=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — Members gather by Lake Ovid before hiking through the park.</strong></p>
   </div>
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPWB5pTVMdt4IbP2xP8J-P4RcoSqILGes1DC4sBOdOvnmcULQz5yaPJAsCLfqE2ESs4sMhWfc7HmiCZ5m24TPs0HHR-0uJBAqwoxdE7QI4jlNLc-6Xdv8wJZtzfoaVCD2nKH482br_9gZVoNGlPvQQl=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPWB5pTVMdt4IbP2xP8J-P4RcoSqILGes1DC4sBOdOvnmcULQz5yaPJAsCLfqE2ESs4sMhWfc7HmiCZ5m24TPs0HHR-0uJBAqwoxdE7QI4jlNLc-6Xdv8wJZtzfoaVCD2nKH482br_9gZVoNGlPvQQl=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — SLIM continues to hike by crossing a bridge over Little Maple River.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMibj8CMLunhi1s-eo4BLIYCHDor1iKX__e84rZzh2w4cjXtb6FP0glvboEUeWcOR4Y6k4AOr5Gy2uCxpFB-cyY7i52LuZbG2BzXzF-ilpbmJ6XU4izFubeFHodVN9Fw3Hws-_itRl0qfNPnlPLOSr4=w1200-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMibj8CMLunhi1s-eo4BLIYCHDor1iKX__e84rZzh2w4cjXtb6FP0glvboEUeWcOR4Y6k4AOr5Gy2uCxpFB-cyY7i52LuZbG2BzXzF-ilpbmJ6XU4izFubeFHodVN9Fw3Hws-_itRl0qfNPnlPLOSr4=w1200-h901-s-no-gm?authuser=0" width="1200" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — The last selfie at the last rest area.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPXM7xiP3XedJD0OR9d3KLfUcieZA4YXMgGE-UJ4ZZWFPxRW1-63Z0Kq4359G_gmzPssdmII1K1G__1xyvAzEsXpMc0U5gawp1O0SWUG5r4kXsZ4DDAb_ERZz2H5zRbdHtr1w3TDfqb2e1tpie_-w4_=w507-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPXM7xiP3XedJD0OR9d3KLfUcieZA4YXMgGE-UJ4ZZWFPxRW1-63Z0Kq4359G_gmzPssdmII1K1G__1xyvAzEsXpMc0U5gawp1O0SWUG5r4kXsZ4DDAb_ERZz2H5zRbdHtr1w3TDfqb2e1tpie_-w4_=w507-h901-s-no-gm?authuser=0" width="507" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — From left to right, Ismail and Siddhant crouch in front of a man-made jungle tent.</strong></p>
   </div>
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczOESdClg6bzWuKgBBPbwaYkD9atvU9V4aFmOTxIjW4AobXrMVl41TIOdlCoeDwebQQA6ZxTP6ryiJ7nftGh-Xwva8JP_3T_nh02oDQmyU1hUVjb2AvTwrbOb-PxRNH9wJ_4MN1Oe45VSA1NWlRVE1XJ=w1175-h881-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczOESdClg6bzWuKgBBPbwaYkD9atvU9V4aFmOTxIjW4AobXrMVl41TIOdlCoeDwebQQA6ZxTP6ryiJ7nftGh-Xwva8JP_3T_nh02oDQmyU1hUVjb2AvTwrbOb-PxRNH9wJ_4MN1Oe45VSA1NWlRVE1XJ=w1175-h881-s-no-gm?authuser=0" width="1175" height="881" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2022 — Dr. Qu's research group from UMich, Ann Arbor takes a group photo with some SLIM members at Lake Lansing.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNXUC1vKWvRBhE_WcUrZxgKSz6f1WHFaLzdmFC1t5JRkIUu0-mNTigz31owOQ7uS-q2FA1zpzEp0ePU9qhvYaWbR46AJGksoEL3uZio_eMqtzekyeq-Ose7fluJY1J4m3La9X5cM2MGz-qe69_gdKRi=w1175-h881-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNXUC1vKWvRBhE_WcUrZxgKSz6f1WHFaLzdmFC1t5JRkIUu0-mNTigz31owOQ7uS-q2FA1zpzEp0ePU9qhvYaWbR46AJGksoEL3uZio_eMqtzekyeq-Ose7fluJY1J4m3La9X5cM2MGz-qe69_gdKRi=w1175-h881-s-no-gm?authuser=0" width="1175" height="881" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2022 — Both groups regroup at the Lake Lansing North Park.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczON94UgxNgJ7pHBc3AEY-bj3EPgFEKfqxCYtwnBFizrr3oGbktDa7nR1NduqDfE7I-Vh2O6TFq-BXTuN5XL9mJAEYonUv5QL6Y50sRGPL_VhCU2H6DcqVJAQjmltt36LOKJlx4gkrpzZWoQFxszSjGK=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczON94UgxNgJ7pHBc3AEY-bj3EPgFEKfqxCYtwnBFizrr3oGbktDa7nR1NduqDfE7I-Vh2O6TFq-BXTuN5XL9mJAEYonUv5QL6Y50sRGPL_VhCU2H6DcqVJAQjmltt36LOKJlx4gkrpzZWoQFxszSjGK=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2023 — From left to right, Evan, Gabriel, Avrajit, and Dr. Sai are prepared for the SLowDNN Conference at Abu Dhabi.</strong></p>
   </div> 
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNCk2us7NqWQeflkHXpdSTCvq8x0DE6SYyDz5DgrORJ9JJIaDYWJIQlxdN09OFeBuk1zRBJxxlVwVc2gU9uJcr6gE12XYw0aHso0lgoW5sKSd8RFbuodsDiPWwYz_RuWVkiH4uJgaGvFYH8MaSWn9gQ=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNCk2us7NqWQeflkHXpdSTCvq8x0DE6SYyDz5DgrORJ9JJIaDYWJIQlxdN09OFeBuk1zRBJxxlVwVc2gU9uJcr6gE12XYw0aHso0lgoW5sKSd8RFbuodsDiPWwYz_RuWVkiH4uJgaGvFYH8MaSWn9gQ=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2023 — Gabriel gets ready to present his research poster on Sparse-view Cone Beam CT Reconstruction in SLowDNN 2023.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNLSYps-tVXzAgd8wtqXpzRJt5rrPNSgqfpXgp-LfZ8R3ELkE7pW-mJyzN9JkwalggIWohNPgKxp811jc1btSeoYkvu8hBeksrJCfpfe0X4k9i6Yt-v-5alRqRZJHp4dTJAlZMjstgSZIECGM4P-cpv=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNLSYps-tVXzAgd8wtqXpzRJt5rrPNSgqfpXgp-LfZ8R3ELkE7pW-mJyzN9JkwalggIWohNPgKxp811jc1btSeoYkvu8hBeksrJCfpfe0X4k9i6Yt-v-5alRqRZJHp4dTJAlZMjstgSZIECGM4P-cpv=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>January 2023 — Evan is excited to express his experience with Deep Image Prior.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMGJ1Ig0yOrnZZxx5CtESRBi8NYWy-C_x2DPo63un_qR8u-fuD7ZWu6HnPAwcZ4boJs_aYsHRUkKqklAuwVIizjG4xukwc71_SozAAVFmI4IWSd03Tn1LvOBRoTwHvoDf4Lqi0olkSYMH4MRH9Lbei9=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMGJ1Ig0yOrnZZxx5CtESRBi8NYWy-C_x2DPo63un_qR8u-fuD7ZWu6HnPAwcZ4boJs_aYsHRUkKqklAuwVIizjG4xukwc71_SozAAVFmI4IWSd03Tn1LvOBRoTwHvoDf4Lqi0olkSYMH4MRH9Lbei9=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>December 2022 — From left to right, Shijun, Siddhant, Dr. Sai, Pratham, Evan, and Angqi catch-up at the MSU Brody dining hall.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczP3ygLc09zkwfxN1O1PRUCqIEML1mMqCupIyWSedBLiSPSlIquWqFfCQNO8DOqf3-TyC6KmaVuQuJvYyK66sF790X-EGqPui03GACccg42sKLaQ2lRuvjY2Yi-o19WNIi_ix3Jr7yTgo7M9jWt56SZK=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczP3ygLc09zkwfxN1O1PRUCqIEML1mMqCupIyWSedBLiSPSlIquWqFfCQNO8DOqf3-TyC6KmaVuQuJvYyK66sF790X-EGqPui03GACccg42sKLaQ2lRuvjY2Yi-o19WNIi_ix3Jr7yTgo7M9jWt56SZK=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>June 2023 — SLIM members and acquaintances bid farewell at Lansing Shuffle!</strong></p>
   </div>
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNp9-B2vataeQrcetYd2sBQvEU4Q39yIcurB7QNlBuwON3ZtvYg8OwjxcqbR0R1zCc5b7rIB2pWjYO21O6YykBM8PYXeEx2eELgWTAYrh-ucu9dH_L3CuSY4dbvXXcrSNanhnNUCV-nvcLDLGVmZPcQ=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNp9-B2vataeQrcetYd2sBQvEU4Q39yIcurB7QNlBuwON3ZtvYg8OwjxcqbR0R1zCc5b7rIB2pWjYO21O6YykBM8PYXeEx2eELgWTAYrh-ucu9dH_L3CuSY4dbvXXcrSNanhnNUCV-nvcLDLGVmZPcQ=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>Summer 2023 — From left to right: Dr. Zhang, Siddhant, Angqi, and Dr. Sai have a pleasant time at a nearby farm in Michigan.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczOy78dZB8EAVB_LIyxSA-nKNCl8ewozPtA2nzJMI31r_Y0XGNt-cwonT2fNnL8mHg5aUQLGBhs7_mr_5OP1bTGkpWqB_6O4HE75tPyjvWVCu1nGlfkn5YtJJqQoRgjZPLK0C4b9ML4sptRn0Cd5VDY2=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczOy78dZB8EAVB_LIyxSA-nKNCl8ewozPtA2nzJMI31r_Y0XGNt-cwonT2fNnL8mHg5aUQLGBhs7_mr_5OP1bTGkpWqB_6O4HE75tPyjvWVCu1nGlfkn5YtJJqQoRgjZPLK0C4b9ML4sptRn0Cd5VDY2=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>Summer 2023 — A culinary gathering of (from left to right) Dr.Sai, Shijun, Siddhant, Angqi, and Annie.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczNwQWo8tR1evMsuBe8epoAwmRzbd_itSdSsM-QwJX5U7subXhCyrYOg_YLezyAU0SYX5rAYcveG0H3HfuLhfNjhKIiABCVlNOE8H29XhmSYDp6GDm_hbuVQQ4dsJm59uv1vBrl-ti6QhAGmnEcguaCw=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczNwQWo8tR1evMsuBe8epoAwmRzbd_itSdSsM-QwJX5U7subXhCyrYOg_YLezyAU0SYX5rAYcveG0H3HfuLhfNjhKIiABCVlNOE8H29XhmSYDp6GDm_hbuVQQ4dsJm59uv1vBrl-ti6QhAGmnEcguaCw=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>August 2023 - Siddhant prepares to present his findings on Scatter Removal in Dynamic X-Ray Tomography in the RadIT Conference.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczMKn4RmKgVAAtiqxFQqJjGyLaadcUnCdVdtkTV0zwbXDRnchHF1q3wMRUC70VjxARPpAp8on2_Z5lpRmJnDVbg8OR4y-QURiuNJjIwhCjHsmFPAuAndRlBTfH_4DpaL4k1CTSjFhxVZLSQuZhtwBnYi=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczMKn4RmKgVAAtiqxFQqJjGyLaadcUnCdVdtkTV0zwbXDRnchHF1q3wMRUC70VjxARPpAp8on2_Z5lpRmJnDVbg8OR4y-QURiuNJjIwhCjHsmFPAuAndRlBTfH_4DpaL4k1CTSjFhxVZLSQuZhtwBnYi=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>April 2023 — Left to right: Pratham, Angqi, Madeline, Dr. Sai, and Siddhant get ready to bowl at Spare Time Entertainment Center.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczN6EcHcS4wfl3gFRQuVchGgGY4inqmlt41esHwC13gJg2k2bCFkrXYefvH7qXfmyHF9JygYKs54A3WMcLrzSjQLBhfzTtoHny6uqONQ3ybICJTsSHXotKQBv1CxbNezPuQV-qP9HSfxUrUIp7D34MK1=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczN6EcHcS4wfl3gFRQuVchGgGY4inqmlt41esHwC13gJg2k2bCFkrXYefvH7qXfmyHF9JygYKs54A3WMcLrzSjQLBhfzTtoHny6uqONQ3ybICJTsSHXotKQBv1CxbNezPuQV-qP9HSfxUrUIp7D34MK1=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>April 2023 — Exhaustation and fatigue bid adieu to the bowling squad.</strong></p>
   </div>
 
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPok7JcOe7G9tJe4DgKrFC0D9TFI1KqzPA4olDQu-XiKpuBTYk542a3zxOeKgWr559EiMBdM2P35mF6VqxXwqibhB9aOV2KL3v016o7WGFEfW8eZz2OJl3aSr84UOEGooDESqHEzdrEcI8g8O18hej6=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPok7JcOe7G9tJe4DgKrFC0D9TFI1KqzPA4olDQu-XiKpuBTYk542a3zxOeKgWr559EiMBdM2P35mF6VqxXwqibhB9aOV2KL3v016o7WGFEfW8eZz2OJl3aSr84UOEGooDESqHEzdrEcI8g8O18hej6=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>September 2023 — From left to right: Minh, Avrajit, Dr. Sai, and Shijun attend a workshop at UMich, Ann Arbor.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczM8dWPW3FanF8wqwtzaDbQfbsEBbdcsai59obGT-nKPcWtu7ePYXP29wj2on-hsRa9Ud2YHrRUP5JDeCJjxSz2puSyxGosqDJOFF40aDPgXDDOzK5O4IPNekXhpdDaas9hFEn9ewZSijWvQ9Ht9vXzq=w990-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczM8dWPW3FanF8wqwtzaDbQfbsEBbdcsai59obGT-nKPcWtu7ePYXP29wj2on-hsRa9Ud2YHrRUP5JDeCJjxSz2puSyxGosqDJOFF40aDPgXDDOzK5O4IPNekXhpdDaas9hFEn9ewZSijWvQ9Ht9vXzq=w990-h901-s-no-gm?authuser=0" width="990" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>November 2022 — Madeline presents her work at the 2nd DISC Conference at MSU.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczN7xjBu6JxMWfPGXgg_5eSBpcP_a9dd4uSZGZTmgciahFN7nbtODX5h1VrMJiJNZs9nXiCME0B5yHvz1mnYcRoExLHXoFwgvjg8ob8TtKixnYBIj0B4rGRJJdGMeRQi8H1Eg3Zg_6rJqLORctY_w1fB=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczN7xjBu6JxMWfPGXgg_5eSBpcP_a9dd4uSZGZTmgciahFN7nbtODX5h1VrMJiJNZs9nXiCME0B5yHvz1mnYcRoExLHXoFwgvjg8ob8TtKixnYBIj0B4rGRJJdGMeRQi8H1Eg3Zg_6rJqLORctY_w1fB=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>November 2022 — Minh and Pratham manage the registration desk for the 2nd DISC Conference.</strong></p>
   </div>
   <div class="column">
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPVm4549nzAlIQ2SsX2vq9Pdom1wSUzKj4Xu-2jV1wFM__uNw3Am5nUON0rwpm6cNvjKc5zXNnqSpl65zH4aSgk_7EJRwW7Iy-5uLg1WG31kGBJRVagnV5O6vsh2aFnmRDA6sSN3ZKlpRI53hWdn-_s=w676-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPVm4549nzAlIQ2SsX2vq9Pdom1wSUzKj4Xu-2jV1wFM__uNw3Am5nUON0rwpm6cNvjKc5zXNnqSpl65zH4aSgk_7EJRwW7Iy-5uLg1WG31kGBJRVagnV5O6vsh2aFnmRDA6sSN3ZKlpRI53hWdn-_s=w676-h901-s-no-gm?authuser=0" width="676" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2019 — Mike McCann presents his poster on learning regularizers at the IMA Workshop on Computational Imaging.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczPosYeM46fXdzgHQRch9-H4KX-0HByGhBYNlYLLLLuG7m29VL4pKpjYdfB-VwTFQOKnHeO_HFYJeU9mnfD_GpgB785gBGYMP-rp5TygAnYKa06Tf_jxGy3g_HmTzyUbMMGOEPxZvyH1qatuyEdb5yY8=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPosYeM46fXdzgHQRch9-H4KX-0HByGhBYNlYLLLLuG7m29VL4pKpjYdfB-VwTFQOKnHeO_HFYJeU9mnfD_GpgB785gBGYMP-rp5TygAnYKa06Tf_jxGy3g_HmTzyUbMMGOEPxZvyH1qatuyEdb5yY8=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>June 2022 — Alex Sietsema presents his poster on scattern correction and density recontruction in the CT Conference at Baltimore, Maryland.</strong></p>
-    <img src="https://lh3.googleusercontent.com/pw/AP1GczME0wjMrM0mNmm_EdA3q2CdfCV7UupEcdruRMhz8qXhPrNCAhT7PVcjMSSMG3lTvzBLJEBNFv9HqF3yjE6Nm5Bz79fTYmKlQEnPJtTwRGD71ThNxoaWVYd6HEKMDfoEKnSJLZFsIKD2y0yKEAPMt3DV=w1201-h901-s-no-gm?authuser=0" style="width:100%" loading="lazy">
+  </div>
+  <div class="column">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczME0wjMrM0mNmm_EdA3q2CdfCV7UupEcdruRMhz8qXhPrNCAhT7PVcjMSSMG3lTvzBLJEBNFv9HqF3yjE6Nm5Bz79fTYmKlQEnPJtTwRGD71ThNxoaWVYd6HEKMDfoEKnSJLZFsIKD2y0yKEAPMt3DV=w1201-h901-s-no-gm?authuser=0" width="1201" height="901" loading="lazy">
     <p style="font-family: Courier; font-size: 12px"><strong>October 2019 — Dr. Sai, Dr. Wen of NTU, and UIUC students meet at ICCV 2019.</strong></p>
   </div>
 </div>
 
 <script>
-// Get the elements with class="column"
-var elements = document.getElementsByClassName("column");
+(function () {
+  var grid = document.getElementById("photo-grid");
+  var images = Array.from(grid.querySelectorAll("img"));
+  var buttons = document.querySelectorAll("#myHeader [data-columns]");
 
-// Declare a loop variable
-var i;
-
-// Full-width images
-function one() {
-    for (i = 0; i < elements.length; i++) {
-    elements[i].style.msFlex = "100%";  // IE10
-    elements[i].style.flex = "100%";
+  function updateImageHeight() {
+    var columns = Number(grid.dataset.columns);
+    var styles = window.getComputedStyle(grid);
+    var width = grid.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+    var gap = parseFloat(styles.columnGap) || 0;
+    var cellWidth = (width - gap * (columns - 1)) / columns;
+    // Fit the widest photo so every visible photo can share the same height.
+    var widestRatio = images.reduce(function (widest, img) {
+      var width = img.naturalWidth || Number(img.getAttribute("width"));
+      var height = img.naturalHeight || Number(img.getAttribute("height"));
+      return width > 0 && height > 0 ? Math.max(widest, width / height) : widest;
+    }, 1);
+    var height = Math.max(1, Math.min(500, Math.floor(cellWidth / widestRatio)));
+    grid.style.setProperty("--photo-height", height + "px");
   }
-}
 
-// Two images side by side
-function two() {
-  for (i = 0; i < elements.length; i++) {
-    elements[i].style.msFlex = "50%";  // IE10
-    elements[i].style.flex = "50%";
-  }
-}
-
-// Four images side by side
-function four() {
-  for (i = 0; i < elements.length; i++) {
-    elements[i].style.msFlex = "25%";  // IE10
-    elements[i].style.flex = "25%";
-  }
-}
-
-// Add active class to the current button (highlight it)
-var header = document.getElementById("myHeader");
-var btns = header.getElementsByClassName("btn");
-for (var i = 0; i < btns.length; i++) {
-  btns[i].addEventListener("click", function() {
-    var current = document.getElementsByClassName("active");
-    current[0].className = current[0].className.replace(" active", "");
-    this.className += " active";
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      grid.dataset.columns = button.dataset.columns;
+      grid.style.setProperty("--gallery-columns", button.dataset.columns);
+      buttons.forEach(function (item) {
+        var active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      updateImageHeight();
+    });
   });
-}
-</script>
 
-</body>
-</html>
+  images.forEach(function (img) {
+    img.addEventListener("load", updateImageHeight);
+  });
+  if (window.ResizeObserver) {
+    new ResizeObserver(updateImageHeight).observe(grid);
+  } else {
+    window.addEventListener("resize", updateImageHeight);
+  }
+  updateImageHeight();
+}());
+</script>
